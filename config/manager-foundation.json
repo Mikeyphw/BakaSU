@@ -1,0 +1,38 @@
+{
+  "schema": "bakasu.manager.foundation.v1",
+  "repository": "Mikeyphw/BakaSU",
+  "repository_id": 1476075728,
+  "upstream": "Baka-SU/BakaSU",
+  "upstream_repository_id": 1119492074,
+  "branch": "main",
+  "source_commit": "99ff0a27ca5477180da6d70e7387b91b0a9aa5b7",
+  "source_tree": "b9e540325163ab336c508577a7beb5856c1e1de6",
+  "legacy_repository": "Mikeyphw/BakaSU-Legacy",
+  "legacy_repository_id": 1475627015,
+  "upstream_application_id": "com.resukisu.resukisu",
+  "proposed_fork_application_id": "com.mikeyphw.bakasu",
+  "signer_certificate_sha256": null,
+  "signer_authorization": "PENDING_EXTERNAL",
+  "supported_abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "riscv64",
+    "x86_64"
+  ],
+  "permissions": {
+    "sync": false,
+    "signing": false,
+    "publication": false,
+    "device": false
+  },
+  "protected_paths": [
+    "kernel",
+    "userspace",
+    "uapi",
+    "manager",
+    "LICENSE",
+    "ASSETS_LICENSE.md",
+    "ASSETS_LICENSE.zh-CN.md",
+    "js/index.js"
+  ]
+}

@@ -5,3 +5,5 @@ build.sh
 .trae
 /userspace/ksud/.lkm_image_bootstrap.o
 out
+__pycache__/
+.pytest_cache/

@@ -7,9 +7,11 @@ on:
 
 jobs:
   build-manager:
+    if: github.repository == 'Baka-SU/BakaSU'
     uses: ./.github/workflows/build-manager.yml
     secrets: inherit
   release:
+    if: github.repository == 'Baka-SU/BakaSU'
     needs:
       - build-manager
     runs-on: ubuntu-latest

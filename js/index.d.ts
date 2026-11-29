@@ -18,14 +18,14 @@ interface SpawnOptions {
 }
 
 interface Stdio {
-    on(event: 'data', callback: (data: string) => void)
+    on(event: 'data', callback: (data: string) => void): void;
 }
 
 interface ChildProcess {
     stdout: Stdio,
     stderr: Stdio,
-    on(event: 'exit', callback: (code: number) => void)
-    on(event: 'error', callback: (err: any) => void)
+    on(event: 'exit', callback: (code: number) => void): void;
+    on(event: 'error', callback: (err: any) => void): void;
 }
 
 declare function spawn(command: string): ChildProcess;
@@ -33,11 +33,11 @@ declare function spawn(command: string, args: string[]): ChildProcess;
 declare function spawn(command: string, options: SpawnOptions): ChildProcess;
 declare function spawn(command: string, args: string[], options: SpawnOptions): ChildProcess;
 
-declare function fullScreen(isFullScreen: boolean);
+declare function fullScreen(isFullScreen: boolean): void;
 
-declare function enableEdgeToEdge(enable: boolean);
+declare function enableEdgeToEdge(enable: boolean): void;
 
-declare function toast(message: string);
+declare function toast(message: string): void;
 
 declare function moduleInfo(): string;
 
@@ -78,7 +78,7 @@ interface KsuPm {
 
 declare const pm: KsuPm;
 
-declare function exit();
+declare function exit(): void;
 
 interface FileInstance {
     exists(): boolean;
