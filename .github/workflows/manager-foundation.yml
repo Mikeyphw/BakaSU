@@ -1,0 +1,24 @@
+name: Manager Foundation
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    if: github.repository == 'Mikeyphw/BakaSU' && github.repository_id == '1476075728'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify baseline and regressions
+        run: |
+          python3 -B scripts/manager_foundation/check.py
+          python3 -B -m unittest discover -s scripts/manager_foundation/tests -p 'test_*.py' -v
+          npm --prefix js ci --ignore-scripts --no-audit --no-fund
+          npm --prefix js test
